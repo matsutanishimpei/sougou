@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>matsutanishimpei | GitHub Repositories & Cloudflare Deployments</title>
+    <meta name="description" content="松谷信平 (matsutanishimpei) の GitHub リポジトリと Cloudflare / Web デプロイ先一覧をインタラクティブに確認できるダッシュボードです。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements for ambient glow -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+    
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="profile-area">
+                <div class="avatar-wrapper">
+                    <img src="https://github.com/matsutanishimpei.png" alt="matsutanishimpei" class="profile-avatar" onerror="this.src='https://github.com/identicons/matsutanishimpei.png'">
+                    <span class="status-indicator"></span>
+                </div>
+                <div class="profile-info">
+                    <div class="username-wrapper">
+                        <h1>matsutanishimpei</h1>
+                        <span class="verified-badge" title="Verified Creator"><i class="fas fa-check-circle"></i> Developer</span>
+                    </div>
+                    <p class="subtitle">Cloudflare Pages / Workers & Web App Hub</p>
+                    <div class="profile-links">
+                        <a href="https://github.com/matsutanishimpei" target="_blank" rel="noopener noreferrer" class="social-link" id="github-profile-link">
+                            <i class="fab fa-github"></i> github.com/matsutanishimpei
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="stats-section" aria-label="Statistics">
+            <div class="stat-card" id="stat-total">
+                <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="stat-content">
+                    <span class="stat-value" id="count-total">0</span>
+                    <span class="stat-label">Total Repositories</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-cloudflare">
+                <div class="stat-icon cloudflare-color"><i class="fa-solid fa-cloud"></i></div>
+                <div class="stat-content">
+                    <span class="stat-value" id="count-cloudflare">0</span>
+                    <span class="stat-label">Cloudflare Deployed</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-other">
+                <div class="stat-icon other-color"><i class="fas fa-globe"></i></div>
+                <div class="stat-content">
+                    <span class="stat-value" id="count-other">0</span>
+                    <span class="stat-label">Other Deploys</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-languages">
+                <div class="stat-icon lang-color"><i class="fas fa-laptop-code"></i></div>
+                <div class="stat-content">
+                    <span class="stat-value" id="count-languages">0</span>
+                    <span class="stat-label">Languages Used</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter & Search Section -->
+        <section class="controls-section" aria-label="Search and Filters">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="リポジトリ名、言語、説明で検索..." aria-label="Search Repositories">
+                <button id="clear-search" class="clear-btn" aria-label="Clear Search"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="filter-wrapper">
+                <button class="filter-btn active" data-filter="all" id="filter-all">
+                    All
+                </button>
+                <button class="filter-btn" data-filter="cloudflare" id="filter-cloudflare">
+                    <i class="fa-solid fa-cloud"></i> Cloudflare
+                </button>
+                <button class="filter-btn" data-filter="other" id="filter-other">
+                    <i class="fas fa-globe"></i> Other
+                </button>
+                <button class="filter-btn" data-filter="none" id="filter-none">
+                    <i class="fas fa-archive"></i> Non-deployed
+                </button>
+            </div>
+        </section>
+
+        <!-- Active Filters Summary (Hidden by default, shown when filtering) -->
+        <div class="filter-summary" id="filter-summary" style="display: none;">
+            <span id="summary-text">Showing all repositories</span>
+            <button id="reset-filters-btn" class="text-btn">Reset Filters</button>
+        </div>
+
+        <!-- Repositories Grid -->
+        <main class="repos-grid" id="repos-grid" aria-label="Repositories List">
+            <!-- Rendered by JS -->
+            <div class="loading-state">
+                <i class="fas fa-circle-notch fa-spin"></i> Loading repositories...
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Designed with ❤️ for matsutanishimpei | Data synced from GitHub</p>
+            <p class="footer-links">
+                <a href="repositories.md" target="_blank"><i class="far fa-file-alt"></i> View Markdown List</a>
+                <span>&bull;</span>
+                <a href="repos.json" target="_blank"><i class="far fa-file-code"></i> View Raw JSON</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Repository Data & App Logic -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
