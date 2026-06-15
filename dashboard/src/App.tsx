@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { REPO_DATA } from './data';
 
 // TypeScript schema
@@ -30,6 +30,81 @@ const RELEASES_CACHE: Record<string, { tag: string; url: string }> = {
   "yojitsu-app": { tag: "v1.0.0", url: "https://github.com/matsutanishimpei/yojitsu-app/releases/tag/v1.0.0" }
 };
 
+// Description tooltip component
+function DescriptionTooltip({ text }: { text: string }) {
+  const pRef = useRef<HTMLParagraphElement>(null);
+  const [isClamped, setIsClamped] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+  const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
+  const hideTimeout = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = pRef.current;
+    if (el) {
+      setIsClamped(el.scrollHeight > el.clientHeight + 1);
+    }
+  }, [text]);
+
+  const handleMouseEnter = useCallback((e: React.MouseEvent<HTMLParagraphElement>) => {
+    if (!isClamped) return;
+    if (hideTimeout.current) {
+      clearTimeout(hideTimeout.current);
+      hideTimeout.current = null;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const tooltipWidth = 320;
+    let left = rect.left + rect.width / 2 - tooltipWidth / 2;
+    if (left < 8) left = 8;
+    if (left + tooltipWidth > window.innerWidth - 8) left = window.innerWidth - 8 - tooltipWidth;
+    setTooltipStyle({
+      position: 'fixed',
+      top: rect.top - 8,
+      left,
+      width: tooltipWidth,
+      transform: 'translateY(-100%)',
+    });
+    setShowTooltip(true);
+  }, [isClamped]);
+
+  const handleMouseLeave = useCallback(() => {
+    hideTimeout.current = window.setTimeout(() => setShowTooltip(false), 150);
+  }, []);
+
+  const handleTooltipEnter = useCallback(() => {
+    if (hideTimeout.current) {
+      clearTimeout(hideTimeout.current);
+      hideTimeout.current = null;
+    }
+  }, []);
+
+  const handleTooltipLeave = useCallback(() => {
+    setShowTooltip(false);
+  }, []);
+
+  return (
+    <>
+      <p
+        ref={pRef}
+        className={`card-description ${isClamped ? 'clamped' : ''}`}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {text}
+      </p>
+      {showTooltip && (
+        <div
+          className="desc-tooltip"
+          style={tooltipStyle}
+          onMouseEnter={handleTooltipEnter}
+          onMouseLeave={handleTooltipLeave}
+        >
+          {text}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function App() {
   // Initialize state with static data to avoid layout shifts on load
   const [repos, setRepos] = useState<Repository[]>(REPO_DATA as Repository[]);
@@ -37,6 +112,32 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<'all' | 'cloudflare' | 'other' | 'none'>('all');
   const [sortBy, setSortBy] = useState<'updated' | 'name' | 'deploy'>('updated');
   const [, setLoading] = useState(true);
+
+  // Pinned repos (persisted in localStorage)
+  const [pinnedRepos, setPinnedRepos] = useState<Set<string>>(() => {
+    try {
+      const saved = localStorage.getItem('sougou-pinned-repos');
+      return saved ? new Set(JSON.parse(saved)) : new Set();
+    } catch {
+      return new Set();
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('sougou-pinned-repos', JSON.stringify([...pinnedRepos]));
+  }, [pinnedRepos]);
+
+  const togglePin = useCallback((name: string) => {
+    setPinnedRepos(prev => {
+      const next = new Set(prev);
+      if (next.has(name)) {
+        next.delete(name);
+      } else {
+        next.add(name);
+      }
+      return next;
+    });
+  }, []);
 
   // Fetch from GitHub REST API on page load (runs on user's browser)
   useEffect(() => {
@@ -128,9 +229,14 @@ export default function App() {
       return true;
     });
 
-    // Apply sort only when not filtering (activeFilter === 'all')
-    if (activeFilter === 'all') {
-      result = [...result].sort((a, b) => {
+    // Apply sort
+    result = [...result].sort((a, b) => {
+      // Pinned repos always come first
+      const aPinned = pinnedRepos.has(a.name) ? 0 : 1;
+      const bPinned = pinnedRepos.has(b.name) ? 0 : 1;
+      if (aPinned !== bPinned) return aPinned - bPinned;
+
+      if (activeFilter === 'all') {
         if (sortBy === 'name') {
           return a.name.localeCompare(b.name);
         } else if (sortBy === 'deploy') {
@@ -142,11 +248,12 @@ export default function App() {
           // 'updated' - Newest first
           return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
         }
-      });
-    }
+      }
+      return 0;
+    });
 
     return result;
-  }, [repos, activeFilter, searchQuery, sortBy]);
+  }, [repos, activeFilter, searchQuery, sortBy, pinnedRepos]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -350,9 +457,18 @@ export default function App() {
             const hasRelease = repo.deploy_type === 'none' && repo.release_url;
             const cardClass = `repo-card ${repo.deploy_type} ${hasRelease ? 'release' : ''}`;
             
+            const isPinned = pinnedRepos.has(repo.name);
             return (
-              <article key={repo.name} className={cardClass}>
+              <article key={repo.name} className={`${cardClass} ${isPinned ? 'pinned' : ''}`}>
                 <div className="card-header">
+                  <button
+                    className={`pin-btn ${isPinned ? 'pinned' : ''}`}
+                    onClick={() => togglePin(repo.name)}
+                    title={isPinned ? 'ピン解除' : 'ピン留め'}
+                    aria-label={isPinned ? 'Unpin' : 'Pin'}
+                  >
+                    <i className={`fas fa-thumbtack`}></i>
+                  </button>
                   <a 
                     href={repo.html_url} 
                     target="_blank" 
@@ -394,7 +510,7 @@ export default function App() {
                   </span>
                 </div>
                 
-                <p className="card-description">{repo.description}</p>
+                <DescriptionTooltip text={repo.description} />
                 
                 <div className="card-actions">
                   {repo.deploy_type === 'cloudflare' && (

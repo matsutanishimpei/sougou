@@ -701,4 +701,87 @@ body {
     flex-grow: 1;
     justify-content: center;
   }
+  .desc-tooltip {
+    display: none !important;
+  }
+}
+
+/* ===== Pin Button ===== */
+.pin-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.repo-card:hover .pin-btn {
+  opacity: 0.5;
+}
+
+.repo-card:hover .pin-btn:hover {
+  opacity: 1;
+  color: #4f46e5;
+}
+
+.pin-btn.pinned {
+  opacity: 1;
+  color: #4f46e5;
+  transform: rotate(0deg);
+}
+
+/* Pinned card highlight */
+.repo-card.pinned {
+  border-color: rgba(79, 70, 229, 0.3);
+  box-shadow: 0 1px 3px rgba(79, 70, 229, 0.08), inset 0 0 0 1px rgba(79, 70, 229, 0.05);
+}
+
+.repo-card.pinned::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+  border-radius: 12px 12px 0 0;
+}
+
+.repo-card.pinned {
+  position: relative;
+}
+
+/* ===== Description Tooltip ===== */
+.card-description.clamped {
+  cursor: help;
+}
+
+.desc-tooltip {
+  position: fixed;
+  z-index: 9999;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
+  animation: tooltipFadeIn 0.15s ease;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% + 6px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
 }
