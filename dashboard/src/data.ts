@@ -14,6 +14,17 @@ export interface Repository {
 
 export const REPO_DATA: Repository[] = [
   {
+    "name": "sougou",
+    "description": "General Repository Dashboard & Deployed Applications Catalog",
+    "html_url": "https://github.com/matsutanishimpei/sougou",
+    "homepage": "https://matsutanishimpei.github.io/sougou/",
+    "language": "TypeScript",
+    "updated_at": "2026-06-15",
+    "deploy_type": "other",
+    "release_url": "",
+    "release_tag": ""
+  },
+  {
     "name": "browser-sensors",
     "description": "ブラウザ/デバイスの各種センサーAPI（カメラ、マイク、位置情報、加速度など）を一画面で動作確認できるテスト用Webアプリ。Start/Stopも個別制御。",
     "html_url": "https://github.com/matsutanishimpei/browser-sensors",
