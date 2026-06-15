@@ -756,12 +756,27 @@ body {
 }
 
 /* ===== Description Tooltip ===== */
+.desc-wrapper {
+  position: relative;
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.desc-wrapper .card-description {
+  margin-bottom: 0;
+}
+
 .card-description.clamped {
   cursor: help;
 }
 
 .desc-tooltip {
-  position: fixed;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% + 2rem);
+  max-width: 360px;
   z-index: 9999;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -778,10 +793,10 @@ body {
 @keyframes tooltipFadeIn {
   from {
     opacity: 0;
-    transform: translateY(calc(-100% + 6px));
+    transform: translateX(-50%) translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(-100%);
+    transform: translateX(-50%) translateY(0);
   }
 }

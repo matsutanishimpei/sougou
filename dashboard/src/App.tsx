@@ -35,7 +35,6 @@ function DescriptionTooltip({ text }: { text: string }) {
   const pRef = useRef<HTMLParagraphElement>(null);
   const [isClamped, setIsClamped] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
-  const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
   const hideTimeout = useRef<number | null>(null);
 
   useEffect(() => {
@@ -45,24 +44,12 @@ function DescriptionTooltip({ text }: { text: string }) {
     }
   }, [text]);
 
-  const handleMouseEnter = useCallback((e: React.MouseEvent<HTMLParagraphElement>) => {
+  const handleMouseEnter = useCallback(() => {
     if (!isClamped) return;
     if (hideTimeout.current) {
       clearTimeout(hideTimeout.current);
       hideTimeout.current = null;
     }
-    const rect = e.currentTarget.getBoundingClientRect();
-    const tooltipWidth = 320;
-    let left = rect.left + rect.width / 2 - tooltipWidth / 2;
-    if (left < 8) left = 8;
-    if (left + tooltipWidth > window.innerWidth - 8) left = window.innerWidth - 8 - tooltipWidth;
-    setTooltipStyle({
-      position: 'fixed',
-      top: rect.top - 8,
-      left,
-      width: tooltipWidth,
-      transform: 'translateY(-100%)',
-    });
     setShowTooltip(true);
   }, [isClamped]);
 
@@ -82,7 +69,7 @@ function DescriptionTooltip({ text }: { text: string }) {
   }, []);
 
   return (
-    <>
+    <div className="desc-wrapper">
       <p
         ref={pRef}
         className={`card-description ${isClamped ? 'clamped' : ''}`}
@@ -94,14 +81,13 @@ function DescriptionTooltip({ text }: { text: string }) {
       {showTooltip && (
         <div
           className="desc-tooltip"
-          style={tooltipStyle}
           onMouseEnter={handleTooltipEnter}
           onMouseLeave={handleTooltipLeave}
         >
           {text}
         </div>
       )}
-    </>
+    </div>
   );
 }
 
