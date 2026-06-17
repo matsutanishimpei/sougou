@@ -15,8 +15,8 @@
   --release-color: #a855f7; /* Tool Release Purple */
   --none-color: #94a3b8;    /* Repository Gray */
   
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
 }
 
 /* Reset & Base Styles */

@@ -16,8 +16,8 @@
     --other-gradient: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);
     --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
     
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
     
     --cf-color: #f38020;
     --other-color: #06b6d4;
