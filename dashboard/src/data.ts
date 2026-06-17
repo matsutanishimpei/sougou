@@ -10,20 +10,10 @@ export interface Repository {
   deploy_type: 'cloudflare' | 'other' | 'none';
   release_url: string;
   release_tag: string;
+  open_issues_count: number;
 }
 
 export const REPO_DATA: Repository[] = [
-  {
-    "name": "sougou",
-    "description": "General Repository Dashboard & Deployed Applications Catalog",
-    "html_url": "https://github.com/matsutanishimpei/sougou",
-    "homepage": "https://matsutanishimpei.github.io/sougou/",
-    "language": "TypeScript",
-    "updated_at": "2026-06-15",
-    "deploy_type": "other",
-    "release_url": "",
-    "release_tag": ""
-  },
   {
     "name": "browser-sensors",
     "description": "ブラウザ/デバイスの各種センサーAPI（カメラ、マイク、位置情報、加速度など）を一画面で動作確認できるテスト用Webアプリ。Start/Stopも個別制御。",
@@ -33,7 +23,8 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-10",
     "deploy_type": "other",
     "release_url": "https://github.com/matsutanishimpei/browser-sensors/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "class-tracking",
@@ -44,18 +35,20 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-08",
     "deploy_type": "cloudflare",
     "release_url": "https://github.com/matsutanishimpei/class-tracking/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "client-onnx",
-    "description": "説明なし",
+    "description": "ONNX Runtime Web と YOLOv8n-seg モデルを用いてブラウザ完結で動作する、リアルタイム・インスタンスセグメンテーションの Web AI アプリケーション。",
     "html_url": "https://github.com/matsutanishimpei/client-onnx",
-    "homepage": "",
+    "homepage": "https://github.com/matsutanishimpei/client-onnx#readme",
     "language": "TypeScript",
-    "updated_at": "2026-04-16",
-    "deploy_type": "none",
+    "updated_at": "2026-06-16",
+    "deploy_type": "other",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "family-shopper",
@@ -66,7 +59,8 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-08",
     "deploy_type": "cloudflare",
     "release_url": "https://github.com/matsutanishimpei/family-shopper/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "m-komarabo-v2",
@@ -77,7 +71,8 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-24",
     "deploy_type": "cloudflare",
     "release_url": "https://github.com/matsutanishimpei/m-komarabo-v2/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "Master",
@@ -85,10 +80,11 @@ export const REPO_DATA: Repository[] = [
     "html_url": "https://github.com/matsutanishimpei/Master",
     "homepage": "",
     "language": "TypeScript",
-    "updated_at": "2026-05-19",
+    "updated_at": "2026-06-15",
     "deploy_type": "none",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "qr-batch-generator",
@@ -99,7 +95,8 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-08",
     "deploy_type": "none",
     "release_url": "https://github.com/matsutanishimpei/qr-batch-generator/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "qr-pc-renamer",
@@ -110,7 +107,8 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-08",
     "deploy_type": "none",
     "release_url": "https://github.com/matsutanishimpei/qr-pc-renamer/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "real-wall",
@@ -121,18 +119,20 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-08",
     "deploy_type": "cloudflare",
     "release_url": "https://github.com/matsutanishimpei/real-wall/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "sheets-and-check",
-    "description": "説明なし",
+    "description": "Seats & Check Studio - リアルタイム座席配置・理解度監視システム",
     "html_url": "https://github.com/matsutanishimpei/sheets-and-check",
     "homepage": "https://seets-check.pages.dev/",
     "language": "TypeScript",
-    "updated_at": "2026-06-10",
+    "updated_at": "2026-06-16",
     "deploy_type": "cloudflare",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 1
   },
   {
     "name": "Sleek-Manual-Maker",
@@ -143,7 +143,20 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-04-08",
     "deploy_type": "none",
     "release_url": "https://github.com/matsutanishimpei/Sleek-Manual-Maker/releases/tag/v2.0.0",
-    "release_tag": "v2.0.0"
+    "release_tag": "v2.0.0",
+    "open_issues_count": 0
+  },
+  {
+    "name": "sougou",
+    "description": "🚀 matsutanishimpei のポータルサイト — 全リポジトリ・デプロイ先・リリースを一元管理するダッシュボード。Cloudflare / GitHub Pages のデプロイ状況やリリースバイナリへのリンクをカード形式で可視化。",
+    "html_url": "https://github.com/matsutanishimpei/sougou",
+    "homepage": "https://sougou-dl8.pages.dev/",
+    "language": "CSS",
+    "updated_at": "2026-06-15",
+    "deploy_type": "cloudflare",
+    "release_url": "",
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "table-order",
@@ -154,7 +167,8 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-05-01",
     "deploy_type": "none",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "yojitsu-app",
@@ -165,61 +179,67 @@ export const REPO_DATA: Repository[] = [
     "updated_at": "2026-06-01",
     "deploy_type": "cloudflare",
     "release_url": "https://github.com/matsutanishimpei/yojitsu-app/releases/tag/v1.0.0",
-    "release_tag": "v1.0.0"
+    "release_tag": "v1.0.0",
+    "open_issues_count": 0
   },
   {
     "name": "yojitsuSP",
-    "description": "説明なし",
+    "description": "クラス担任教員が学生の就職活動状況をリアルタイムに把握する型安全なフルスタックWebアプリケーション",
     "html_url": "https://github.com/matsutanishimpei/yojitsuSP",
-    "homepage": "https://yojitsu-sp.pages.dev/admin/students",
+    "homepage": "https://yojitsu-sp.pages.dev/",
     "language": "TypeScript",
-    "updated_at": "2026-05-19",
+    "updated_at": "2026-06-16",
     "deploy_type": "cloudflare",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-agile",
-    "description": "説明なし",
+    "description": "アジャイル開発とスクラムフレームワークの基礎を学ぶための学習用ドキュメント・テンプレート集。",
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-agile",
-    "homepage": "",
+    "homepage": "https://github.com/matsutanishimpei/zero-to-one-agile#readme",
     "language": "N/A",
-    "updated_at": "2026-06-12",
-    "deploy_type": "none",
+    "updated_at": "2026-06-16",
+    "deploy_type": "other",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-git",
-    "description": "説明なし",
+    "description": "GitとGitHubを用いたチーム開発フローやトラブルシューティングを学ぶためのハンズオン教材・解説集。",
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-git",
-    "homepage": "",
+    "homepage": "https://github.com/matsutanishimpei/zero-to-one-git#readme",
     "language": "N/A",
-    "updated_at": "2026-05-25",
-    "deploy_type": "none",
+    "updated_at": "2026-06-16",
+    "deploy_type": "other",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-hono-zod-vite",
-    "description": "説明なし",
+    "description": "Hono, Cloudflare Workers, Zod, Vite, React, TypeScriptを用いて現代的なフルスタックWeb開発の手法を学ぶための授業資料カリキュラム。",
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-hono-zod-vite",
-    "homepage": "",
+    "homepage": "https://github.com/matsutanishimpei/zero-to-one-hono-zod-vite#readme",
     "language": "HTML",
-    "updated_at": "2026-04-15",
-    "deploy_type": "none",
+    "updated_at": "2026-06-16",
+    "deploy_type": "other",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-react",
-    "description": "説明なし",
+    "description": "モダンJavaScriptに触れたことがない学生向けの、ブラウザ完結型Reactインタラクティブ学習プレイグラウンド。",
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-react",
     "homepage": "https://matsutanishimpei.github.io/zero-to-one-react/",
     "language": "TypeScript",
-    "updated_at": "2026-05-07",
+    "updated_at": "2026-06-16",
     "deploy_type": "other",
     "release_url": "",
-    "release_tag": ""
+    "release_tag": "",
+    "open_issues_count": 0
   }
 ];

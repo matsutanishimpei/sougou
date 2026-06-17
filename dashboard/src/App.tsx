@@ -12,6 +12,7 @@ interface Repository {
   deploy_type: 'cloudflare' | 'other' | 'none';
   release_url: string;
   release_tag: string;
+  open_issues_count: number;
 }
 
 // Custom deploy homepages override catalog (none needed now, loaded dynamically from GitHub)
@@ -165,7 +166,8 @@ export default function App() {
               updated_at,
               deploy_type,
               release_url,
-              release_tag
+              release_tag,
+              open_issues_count: r.open_issues_count || 0
             };
           });
           
@@ -491,6 +493,11 @@ export default function App() {
                   <span className={`lang-tag ${getLanguageClass(repo.language)}`}>
                     {repo.language || 'N/A'}
                   </span>
+                  {repo.open_issues_count > 0 && (
+                    <span className="issues-tag" title={`未解決のイシュー: ${repo.open_issues_count}件`}>
+                      <i className="fas fa-exclamation-circle"></i> {repo.open_issues_count}
+                    </span>
+                  )}
                   <span className="date-tag" title="Last updated">
                     <i className="far fa-calendar-alt"></i> {repo.updated_at}
                   </span>

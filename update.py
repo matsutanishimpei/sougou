@@ -11,7 +11,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/browser-sensors",
     "homepage": "https://matsutanishimpei.github.io/browser-sensors/",
     "language": "JavaScript",
-    "updated_at": "2026-04-10T01:14:25Z"
+    "updated_at": "2026-04-10T01:14:25Z",
+    "open_issues_count": 0
   },
   {
     "name": "class-tracking",
@@ -19,7 +20,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/class-tracking",
     "homepage": "https://class-tracking.dear-old-days.workers.dev/",
     "language": "TypeScript",
-    "updated_at": "2026-04-08T01:39:09Z"
+    "updated_at": "2026-04-08T01:39:09Z",
+    "open_issues_count": 0
   },
   {
     "name": "client-onnx",
@@ -27,7 +29,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/client-onnx",
     "homepage": "",
     "language": "TypeScript",
-    "updated_at": "2026-04-16T06:50:44Z"
+    "updated_at": "2026-04-16T06:50:44Z",
+    "open_issues_count": 0
   },
   {
     "name": "family-shopper",
@@ -35,7 +38,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/family-shopper",
     "homepage": "https://family-shopper.pages.dev/login",
     "language": "TypeScript",
-    "updated_at": "2026-04-08T01:54:52Z"
+    "updated_at": "2026-04-08T01:54:52Z",
+    "open_issues_count": 0
   },
   {
     "name": "m-komarabo-v2",
@@ -43,7 +47,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/m-komarabo-v2",
     "homepage": "https://d648a9fc.m-komarabo-v2.pages.dev/",
     "language": "HTML",
-    "updated_at": "2026-04-24T08:05:54Z"
+    "updated_at": "2026-04-24T08:05:54Z",
+    "open_issues_count": 0
   },
   {
     "name": "Master",
@@ -51,7 +56,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/Master",
     "homepage": "",
     "language": "TypeScript",
-    "updated_at": "2026-05-19T04:34:27Z"
+    "updated_at": "2026-05-19T04:34:27Z",
+    "open_issues_count": 0
   },
   {
     "name": "qr-batch-generator",
@@ -59,7 +65,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/qr-batch-generator",
     "homepage": "",
     "language": "Rust",
-    "updated_at": "2026-04-08T03:45:45Z"
+    "updated_at": "2026-04-08T03:45:45Z",
+    "open_issues_count": 0
   },
   {
     "name": "qr-pc-renamer",
@@ -67,7 +74,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/qr-pc-renamer",
     "homepage": "",
     "language": "Rust",
-    "updated_at": "2026-04-08T01:46:28Z"
+    "updated_at": "2026-04-08T01:46:28Z",
+    "open_issues_count": 0
   },
   {
     "name": "real-wall",
@@ -75,7 +83,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/real-wall",
     "homepage": "https://real-wall.pages.dev/",
     "language": "TypeScript",
-    "updated_at": "2026-04-08T03:39:01Z"
+    "updated_at": "2026-04-08T03:39:01Z",
+    "open_issues_count": 0
   },
   {
     "name": "sheets-and-check",
@@ -83,7 +92,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/sheets-and-check",
     "homepage": "https://seets-check.pages.dev/",
     "language": "TypeScript",
-    "updated_at": "2026-06-10T08:23:22Z"
+    "updated_at": "2026-06-10T08:23:22Z",
+    "open_issues_count": 0
   },
   {
     "name": "Sleek-Manual-Maker",
@@ -91,7 +101,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/Sleek-Manual-Maker",
     "homepage": "",
     "language": "Rust",
-    "updated_at": "2026-04-08T01:57:06Z"
+    "updated_at": "2026-04-08T01:57:06Z",
+    "open_issues_count": 0
   },
   {
     "name": "table-order",
@@ -99,7 +110,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/table-order",
     "homepage": "",
     "language": "Java",
-    "updated_at": "2026-05-01T01:56:53Z"
+    "updated_at": "2026-05-01T01:56:53Z",
+    "open_issues_count": 0
   },
   {
     "name": "yojitsu-app",
@@ -107,7 +119,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/yojitsu-app",
     "homepage": "https://yojitsu-app.dear-old-days.workers.dev/",
     "language": "TypeScript",
-    "updated_at": "2026-06-01T06:53:49Z"
+    "updated_at": "2026-06-01T06:53:49Z",
+    "open_issues_count": 0
   },
   {
     "name": "yojitsuSP",
@@ -115,7 +128,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/yojitsuSP",
     "homepage": "https://yojitsu-sp.pages.dev/admin/students",
     "language": "TypeScript",
-    "updated_at": "2026-05-19T08:54:27Z"
+    "updated_at": "2026-05-19T08:54:27Z",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-agile",
@@ -123,7 +137,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-agile",
     "homepage": "",
     "language": "N/A",
-    "updated_at": "2026-06-12T05:20:33Z"
+    "updated_at": "2026-06-12T05:20:33Z",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-git",
@@ -131,7 +146,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-git",
     "homepage": "",
     "language": "N/A",
-    "updated_at": "2026-05-25T04:22:43Z"
+    "updated_at": "2026-05-25T04:22:43Z",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-hono-zod-vite",
@@ -139,7 +155,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-hono-zod-vite",
     "homepage": "",
     "language": "HTML",
-    "updated_at": "2026-04-15T04:56:48Z"
+    "updated_at": "2026-04-15T04:56:48Z",
+    "open_issues_count": 0
   },
   {
     "name": "zero-to-one-react",
@@ -147,7 +164,8 @@ REPO_CATALOG = [
     "html_url": "https://github.com/matsutanishimpei/zero-to-one-react",
     "homepage": "https://matsutanishimpei.github.io/zero-to-one-react/",
     "language": "TypeScript",
-    "updated_at": "2026-05-07T08:41:14Z"
+    "updated_at": "2026-05-07T08:41:14Z",
+    "open_issues_count": 0
   }
 ]
 
@@ -216,6 +234,7 @@ def main():
         homepage = homepage_overrides.get(name) or r.get("homepage") or ""
         language = r.get("language") or "N/A"
         updated_at = r.get("updated_at", "")[:10] # YYYY-MM-DD
+        open_issues_count = r.get("open_issues_count", 0)
         
         # Release info from cache
         release_url = ""
@@ -240,7 +259,8 @@ def main():
             "updated_at": updated_at,
             "deploy_type": deploy_type,
             "release_url": release_url,
-            "release_tag": release_tag
+            "release_tag": release_tag,
+            "open_issues_count": open_issues_count
         }
         processed_repos.append(repo_data)
         
@@ -274,6 +294,7 @@ def main():
         f.write("  deploy_type: 'cloudflare' | 'other' | 'none';\n")
         f.write("  release_url: string;\n")
         f.write("  release_tag: string;\n")
+        f.write("  open_issues_count: number;\n")
         f.write("}\n\n")
         f.write("export const REPO_DATA: Repository[] = ")
         json.dump(processed_repos, f, ensure_ascii=False, indent=2)
